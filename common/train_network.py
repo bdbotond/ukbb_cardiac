@@ -24,32 +24,32 @@ from ukbb_cardiac.common.image_utils import crop_image, rescale_intensity, data_
 
 
 """ Parameters """
-FLAGS = tf.app.flags.FLAGS
-tf.app.flags.DEFINE_enum('seq_name', 'sa',
+FLAGS = tf.compat.v1.app.flags.FLAGS
+tf.compat.v1.app.flags.DEFINE_enum('seq_name', 'sa',
                          ['sa', 'la_2ch', 'la_4ch'],
                          'Sequence name.')
-tf.app.flags.DEFINE_integer('image_size', 192,
+tf.compat.v1.app.flags.DEFINE_integer('image_size', 192,
                             'Image size after cropping.')
-tf.app.flags.DEFINE_integer('train_batch_size', 2,
+tf.compat.v1.app.flags.DEFINE_integer('train_batch_size', 2,
                             'Number of images for each training batch.')
-tf.app.flags.DEFINE_integer('validation_batch_size', 2,
+tf.compat.v1.app.flags.DEFINE_integer('validation_batch_size', 2,
                             'Number of images for each validation batch.')
-tf.app.flags.DEFINE_integer('train_iteration', 50000,
+tf.compat.v1.app.flags.DEFINE_integer('train_iteration', 50000,
                             'Number of training iterations.')
-tf.app.flags.DEFINE_integer('num_filter', 16,
+tf.compat.v1.app.flags.DEFINE_integer('num_filter', 16,
                             'Number of filters for the first convolution layer.')
-tf.app.flags.DEFINE_integer('num_level', 5,
+tf.compat.v1.app.flags.DEFINE_integer('num_level', 5,
                             'Number of network levels.')
-tf.app.flags.DEFINE_float('learning_rate', 1e-3,
+tf.compat.v1.app.flags.DEFINE_float('learning_rate', 1e-3,
                           'Learning rate.')
-tf.app.flags.DEFINE_string('dataset_dir',
+tf.compat.v1.app.flags.DEFINE_string('dataset_dir',
                            'Biobank_sa',
                            'Path to the dataset directory, which is split into '
                            'training, validation and test subdirectories.')
-tf.app.flags.DEFINE_string('log_dir',
+tf.compat.v1.app.flags.DEFINE_string('log_dir',
                            'log',
                            'Directory for saving the log file.')
-tf.app.flags.DEFINE_string('checkpoint_dir',
+tf.compat.v1.app.flags.DEFINE_string('checkpoint_dir',
                            'model',
                            'Directory for saving the trained model.')
 
@@ -233,7 +233,7 @@ def main(argv=None):
         os.makedirs(model_dir)
 
     # Start the tensorflow session
-    with tf.Session() as sess:
+    with tf.compat.v1.Session() as sess:
         print('Start training...')
         start_time = time.time()
 
@@ -248,7 +248,7 @@ def main(argv=None):
         validation_writer = tf.summary.FileWriter(os.path.join(summary_dir, 'validation'), graph=sess.graph)
 
         # Initialise variables
-        sess.run(tf.global_variables_initializer())
+        sess.run(tf.compat.v1.global_variables_initializer())
 
         # Iterate
         for iteration in range(1, 1 + FLAGS.train_iteration):
@@ -345,4 +345,4 @@ def main(argv=None):
 
 
 if __name__ == '__main__':
-    tf.app.run()
+    tf.compat.v1.app.run()

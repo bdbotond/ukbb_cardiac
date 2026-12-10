@@ -16,6 +16,7 @@ import os
 import argparse
 import numpy as np
 import pandas as pd
+import numpy as np
 import nibabel as nib
 
 
@@ -48,7 +49,7 @@ if __name__ == '__main__':
             heart_rate = 60.0 / duration_per_cycle
 
             # Segmentation
-            seg = nib.load(seg_name).get_data()
+            seg = np.asanyarray(nib.load(seg_name).dataobj)
 
             frame = {}
             frame['ED'] = 0

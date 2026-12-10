@@ -14,7 +14,9 @@ This repository only contains the code, not the imaging data. To know more about
 
 ## Installation
 
-The toolbox is developed using [Python](https://www.python.org) programming language. Python is usually installed by default on Linux and OSX machines but may need to be installed on Windows machines. Regarding the Python version, I use Python 3. But Python 2 may also work, since I have not used any function specific for Python 3.
+The toolbox is developed using [Python](https://www.python.org) programming language. Python is usually installed by default on Linux and OSX machines but may need to be installed on Windows machines. Regarding the Python version, 
+I use Python 3.12. with CUDA 12.8
+
 
 The toolbox depends on some external libraries which need to be installed, including:
 
@@ -28,7 +30,7 @@ The toolbox depends on some external libraries which need to be installed, inclu
 * vtk for mesh manipulation.
 The most convenient way to install these libraries is to use pip3 (or pip for Python 2) by running this command in the terminal:
 ```
-pip3 install tensorflow-gpu numpy scipy matplotlib seaborn pandas python-dateutil pydicom SimpleITK nibabel scikit-image opencv-python vtk
+pip3 install "tensorflow[and-cuda]" numpy scipy matplotlib seaborn pandas python-dateutil pydicom SimpleITK nibabel scikit-image opencv-python vtk
 ```
 
 The toolbox also evaluates cardiac strain on short-axis and long-axis images. To enable strain calculation, [MIRTK](https://github.com/BioMedIA/MIRTK) needs to be installed. MIRTK is a medical image registration toolbox, which is used for performing cardiac motion tracking on short-axis and long-axis images. However, MIRTK is not a mandatory option for using this toolbox. Without MIRTK, the toolbox will still evaluate most of the cardiac imaging phenotypes, other than strains.
